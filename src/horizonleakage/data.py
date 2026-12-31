@@ -1,9 +1,10 @@
-"""Load NHANES 2005-2010 and NHANES III with linked mortality.
+"""Load the survey data, and save or load results.
 
 Summary
 -------
-Files are downloaded from the CDC on first use and kept in data/. Follow-up
-time T is in years from the examination, and event is 1 for a death.
+NHANES 2005-2010 and NHANES III are linked to deaths up to 2019. Files are
+downloaded from the CDC on first use. Follow-up time T is in years from the
+examination, and event is 1 for a death.
 """
 import os
 import subprocess
@@ -13,7 +14,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DATA = os.path.join(ROOT, "data")
 NHANES = "https://wwwn.cdc.gov/nchs/data"
 MORTALITY = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality"
 CYCLES = {"2005_2006": "D", "2007_2008": "E", "2009_2010": "F"}
@@ -50,9 +50,8 @@ NHANES3_FIELDS = {
 
 def fetch(url, name):
     """Download a file unless it is already in data/."""
-    path = os.path.join(DATA, name)
+    path = os.path.join(ROOT, "data", name)
     if not os.path.exists(path):
-        os.makedirs(DATA, exist_ok=True)
         subprocess.run(["curl", "-sSfL", "-o", path + ".part", url], check=True)
         os.replace(path + ".part", path)
     return path
@@ -82,8 +81,8 @@ def eligible_adults(df):
     return df.assign(T=df.months / 12, event=df.event.astype(int)).reset_index(drop=True)
 
 
-def load_nhanes():
-    """Pool the three survey cycles, one row per person."""
+def load_nhanes(complete=True):
+    """Pool the survey cycles, by default keeping only people with every predictor measured."""
     cycles = []
     for cycle in CYCLES:
         tables = [load_table(table, cycle) for table in FIELDS]
@@ -92,12 +91,7 @@ def load_nhanes():
     df = eligible_adults(pd.concat(cycles, ignore_index=True))
     df["male"] = (df.sex == 1).astype(int)
     df["smoker"] = df.ever_smoked.map({1: 1.0, 2: 0.0})
-    return df
-
-
-def complete_cases(df):
-    """Keep people with every predictor measured."""
-    return df.dropna(subset=STABLE + ACUTE).reset_index(drop=True)
+    return df.dropna(subset=STABLE + ACUTE).reset_index(drop=True) if complete else df
 
 
 def known_illness(df):
@@ -115,3 +109,15 @@ def load_nhanes3():
     for name, (_, _, low, high) in NHANES3_FIELDS.items():
         df[name] = df[name].where(df[name].between(low, high))
     return eligible_adults(df.merge(load_mortality("III"), on="SEQN"))
+
+
+def save(name, rows):
+    """Write a list of dictionaries as a CSV file in results/."""
+    table = pd.DataFrame(rows)
+    table.to_csv(os.path.join(ROOT, "results", name + ".csv"), index=False)
+    print(table.to_string(index=False))
+
+
+def load(name):
+    """Read a CSV file from results/."""
+    return pd.read_csv(os.path.join(ROOT, "results", name + ".csv"))
