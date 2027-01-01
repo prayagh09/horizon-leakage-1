@@ -43,10 +43,11 @@ def hli(score, T, event, counts, late=8, **options):
             - landmark_auc(score, T, event, late, counts, **options))
 
 
-def summarize(values):
+def summarize(values, digits=4):
     """Estimate, 95% percentile interval and two-sided bootstrap p-value."""
     estimate, resampled = values[0], values[1:]
     low, high = np.percentile(resampled, [2.5, 97.5])
     tail = min((resampled <= 0).mean(), (resampled >= 0).mean())
     p = min(1, max(2 * tail, 1 / len(values)))
-    return {"est": round(estimate, 4), "lo": round(low, 4), "hi": round(high, 4), "p": round(p, 5)}
+    return {"est": round(estimate, digits), "lo": round(low, digits), "hi": round(high, digits),
+            "p": round(p, 5)}
