@@ -1,0 +1,19 @@
+sick_level,quantity,mean,sd
+0.0,sick share of early deaths,0.0,0.0
+0.0,"truth, everyone",0.7369,0.0049
+0.0,"truth, not already sick",0.7369,0.0049
+0.0,uncorrected,0.736,0.0056
+0.0,left-truncation weights,0.7343,0.0059
+0.0,late landmark,0.7252,0.0068
+0.3,sick share of early deaths,0.6043,0.0138
+0.3,"truth, everyone",0.6585,0.0049
+0.3,"truth, not already sick",0.6627,0.0069
+0.3,uncorrected,0.663,0.0063
+0.3,left-truncation weights,0.6565,0.0072
+0.3,late landmark,0.65,0.0082
+0.7,sick share of early deaths,0.8235,0.007
+0.7,"truth, everyone",0.671,0.0042
+0.7,"truth, not already sick",0.5764,0.0076
+0.7,uncorrected,0.6579,0.006
+0.7,left-truncation weights,0.667,0.0063
+0.7,late landmark,0.5692,0.0098
