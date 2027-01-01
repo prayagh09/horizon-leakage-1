@@ -48,7 +48,7 @@ for name, s in all_scores(df).items():
     add("without 2009-2010", name, 8,
         hli(s[early], T[early], event[early], bootstrap_counts(early.sum(), 1000)))
     add("survey design", name, 8, hli(s, T, event, survey, weights=weight))
-    if name in ("acute", "albumin", "crp"):
+    if name in ("acute", "albumin", "crp", "rdw"):
         for c in CYCLES:
             m = cycle == c
             add(c, name, 6, hli(s[m], T[m], event[m], bootstrap_counts(m.sum(), 1000), 6))
