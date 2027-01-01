@@ -1,0 +1,20 @@
+quantity,est,lo,hi,p
+"HLI, whole score",0.0262,-0.0042,0.0554,0.093
+"HLI share, age",-0.0284,-0.0572,0.0005,0.053
+"HLI share, acute markers",0.0561,0.0313,0.0797,0.0005
+"HLI share, other markers",-0.0015,-0.0237,0.0201,0.853
+"HLI, score without acute markers",0.007,-0.027,0.0387,0.726
+AUC advantage over age at 0,0.0568,0.0398,0.0749,0.0005
+AUC advantage over age at 8,0.0343,0.0202,0.0483,0.0005
+change in advantage,0.0225,0.0004,0.0456,0.047
+share of advantage lost,0.3956,0.0085,0.6677,0.047
+"HLI term, age",-0.0414,-0.071,-0.0137,0.02
+"HLI term, albumin",0.0294,0.02,0.0398,0.00498
+"HLI term, crp",0.0218,0.0107,0.0323,0.00498
+"HLI term, rdw",0.0167,-0.0041,0.0359,0.08
+"HLI term, wbc",0.0016,-0.0092,0.013,0.81
+"HLI term, creatinine",0.0066,-0.0121,0.0228,0.53
+"HLI term, glucose",-0.0175,-0.0345,0.0042,0.1
+"HLI term, lymphocytes",0.0099,-0.001,0.0212,0.06
+"HLI term, mcv",-0.0117,-0.0248,0.002,0.11
+"HLI term, alp",0.0108,0.0026,0.018,0.02
