@@ -38,7 +38,7 @@ def cell(width, start):
         late = auc(s, start)
         if width == 2:
             rows.append({**size, "score": name, "measure": "AUC", **summarize(late)})
-        if start and name in ("acute", "stable", "albumin", "crp"):
+        if start and name in ("acute", "stable", "albumin", "crp", "rdw"):
             rows.append({**size, "score": name, "measure": "HLI", **summarize(auc(s, 0) - late)})
     return rows
 
