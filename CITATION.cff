@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper it extends."
+title: "Horizon Leakage: code for the Horizon Leakage Index"
+authors:
+  - family-names: Prabhakar
+    given-names: Prayagh
+date-released: 2026-12-31
+preferred-citation:
+  type: conference-paper
+  title: "Prognostic Horizon Leakage: Baseline Discrimination Overstates the Forward-Predictive Value of Clinical Mortality Models"
+  authors:
+    - family-names: Prabhakar
+      given-names: Prayagh
+  year: 2026
+  collection-title: "IEEE International Conference on Biomedical and Health Informatics (BHI)"
