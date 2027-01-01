@@ -24,7 +24,7 @@ def one_split(seed):
         s = train_and_score(df[features].to_numpy(float), T, event, train, test)
         auc0, auc8 = (landmark_auc(s, T[test], event[test], t, counts[:1])[0] for t in (0, 8))
         rows.append({"split": seed, "score": name, "auc0": auc0, "auc8": auc8,
-                     **summarize(hli(s, T[test], event[test], counts))})
+                     **summarize(hli(s, T[test], event[test], counts), digits=10)})
     return rows
 
 
@@ -33,7 +33,7 @@ summary = table.groupby("score", sort=False).agg(
     median=("est", "median"), min=("est", "min"), max=("est", "max"),
     intervals_above_0=("lo", lambda low: (low > 0).sum()))
 save("04_splits", summary.round(4).reset_index())
-save("04_acute_by_split", table[table.score == "acute"][["split", "est", "lo", "hi"]])
+save("04_acute_by_split", table[table.score == "acute"][["split", "est", "lo", "hi"]].round(4))
 
 auc = table.pivot(index="split", columns="score", values=["auc0", "auc8"])
 print("full model above stable at 0 years:", (auc.auc0.full > auc.auc0.stable).sum())
