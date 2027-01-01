@@ -1,0 +1,25 @@
+score,model,measure,est,lo,hi,p
+acute,"logistic, 2-year target",HLI,0.0886,0.0209,0.156,0.006
+acute,"logistic, 5-year target",HLI,0.0878,0.0223,0.1514,0.009
+acute,"logistic, 5-year target",change from 2-year logistic,-0.0009,-0.0105,0.0085,0.852
+acute,"logistic, 10-year target",HLI,0.0856,0.0219,0.1489,0.01
+acute,"logistic, 10-year target",change from 2-year logistic,-0.003,-0.017,0.0107,0.657
+acute,Cox,HLI,0.0935,0.0262,0.1603,0.006
+acute,Cox,change from 2-year logistic,0.0049,-0.0023,0.012,0.184
+acute,"logistic, 2-year target",HLI at 6 years,0.1092,0.0483,0.1738,0.002
+stable,"logistic, 2-year target",HLI,0.0084,-0.0482,0.0624,0.77
+stable,"logistic, 5-year target",HLI,0.0107,-0.0416,0.0621,0.716
+stable,"logistic, 5-year target",change from 2-year logistic,0.0023,-0.0128,0.0171,0.752
+stable,"logistic, 10-year target",HLI,0.0075,-0.0436,0.0584,0.807
+stable,"logistic, 10-year target",change from 2-year logistic,-0.0009,-0.0183,0.0164,0.95
+stable,Cox,HLI,0.0082,-0.0427,0.0588,0.79
+stable,Cox,change from 2-year logistic,-0.0002,-0.0193,0.0189,0.977
+stable,"logistic, 2-year target",HLI at 6 years,-0.0274,-0.0781,0.0211,0.26
+full,"logistic, 2-year target",HLI,0.0481,-0.0031,0.0983,0.071
+full,"logistic, 5-year target",HLI,0.0413,-0.0059,0.0884,0.094
+full,"logistic, 5-year target",change from 2-year logistic,-0.0068,-0.0221,0.0084,0.375
+full,"logistic, 10-year target",HLI,0.039,-0.0087,0.0866,0.119
+full,"logistic, 10-year target",change from 2-year logistic,-0.0091,-0.0255,0.0077,0.273
+full,Cox,HLI,0.0356,-0.0124,0.0833,0.16
+full,Cox,change from 2-year logistic,-0.0125,-0.033,0.0076,0.216
+full,"logistic, 2-year target",HLI at 6 years,0.0243,-0.0224,0.0714,0.313
