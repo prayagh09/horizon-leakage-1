@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "horizonleakage"
+version = "1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.6",
+    "scipy==1.17.0",
+    "scikit-learn==1.8.0",
+    "pandas==2.3.3",
+    "matplotlib==3.10.8",
+    "lifelines==0.30.3",
+    "joblib==1.5.3",
+    "pytest>=8",
+]
